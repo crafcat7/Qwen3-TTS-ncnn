@@ -1,0 +1,198 @@
+{
+  "cases": [
+    {
+      "name": "fixed_trace_auto_short_text",
+      "text": "The quick test sentence.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": "full",
+        "speaker_encoder_frames": "auto",
+        "talker_seq_len": "small",
+        "tokenizer_decoder_seq_len": "small"
+      }
+    },
+    {
+      "name": "fixed_trace_manual_profile",
+      "text": "The quick test sentence.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "v38_raw_general",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": "full",
+        "speaker_encoder_frames": "auto",
+        "talker_seq_len": "small",
+        "tokenizer_decoder_seq_len": "small"
+      }
+    },
+    {
+      "name": "short_ref_96k",
+      "text": "Short reference parity test.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": 59,
+        "tokenizer_decoder_seq_len": 59
+      }
+    },
+    {
+      "name": "short_ref_96k_text_matrix",
+      "text": [
+        "Short reference parity test."
+      ],
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": [8, 16],
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": 59,
+        "tokenizer_decoder_seq_len": 59
+      }
+    },
+    {
+      "name": "short_ref_96k_near_tie_long_text",
+      "text": "Short reference parity test with a longer wording and an extra clause to force tokenizer windows to remain engaged while still staying in a small budget.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": [8, 16],
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": 59,
+        "tokenizer_decoder_seq_len": 59
+      }
+    },
+    {
+      "name": "short_ref_96k_near_tie_punctuation",
+      "text": "Short reference parity test. This variant carries extra punctuation and repeated clauses, like: yes, yes, yes, to make sure decoder-side text windows are stressed without exploding runtime.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": [8, 16],
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": 59,
+        "tokenizer_decoder_seq_len": 59
+      }
+    },
+    {
+      "name": "long_text_boundary_tokens_auto",
+      "text": "This longer prompt exercises more text-side context before codec headroom is consumed; if everything is wired correctly, it should still stay stable and deterministic under the same profile and short reference path.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": 120,
+      "seed": 2026,
+      "profile": "auto",
+      "expected": {
+        "pass": false,
+        "length_mismatch": true
+      },
+      "audio_sanity": {
+        "require": true,
+        "target": "both",
+        "min_peak": 0.01,
+        "min_rms": 0.001,
+        "active_threshold": 0.001,
+        "min_active_ratio": 0.02,
+        "min_duration": 1.0
+      },
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": "large",
+        "tokenizer_decoder_seq_len": "large"
+      }
+    },
+    {
+      "name": "ref_length_boundary_pass",
+      "text": "Boundary profile validation at the maximum reference sample count.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 193920,
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "auto",
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 193920,
+        "speaker_encoder_frames": 757,
+        "talker_seq_len": "window-edge",
+        "tokenizer_decoder_seq_len": "window-edge"
+      }
+    },
+    {
+      "name": "ref_length_boundary_overflow",
+      "text": "Boundary overflow should exceed profile limits for tokenizer_decoder / talker windows.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_samples": 193921,
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "auto",
+      "expected": {
+        "pass": false,
+        "sample_rate_match": true,
+        "length_mismatch": true,
+        "profile_supports": false
+      },
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 193921,
+        "speaker_encoder_frames": 757,
+        "talker_seq_len": "window-edge-over",
+        "tokenizer_decoder_seq_len": "window-edge-over"
+      }
+    },
+    {
+      "name": "ref_length_boundary_overflow_manual",
+      "text": "Boundary overflow under manual profile pinning.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_samples": 193921,
+      "language": "Auto",
+      "max_new_tokens": 8,
+      "seed": 2026,
+      "profile": "v38_raw_general",
+      "expected": {
+        "pass": false,
+        "profile_supports": false,
+        "sample_rate_match": true
+      },
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 193921,
+        "speaker_encoder_frames": 757,
+        "talker_seq_len": "window-edge-over",
+        "tokenizer_decoder_seq_len": "window-edge-over"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "short_ref_96k_long_text_audible_sanity",
+      "text": "This longer prompt exercises more text-side context before codec headroom is consumed; if everything is wired correctly, it should still stay stable and deterministic under the same profile and short reference path.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": 120,
+      "seed": 2026,
+      "profile": "auto",
+      "expected": {
+        "pass": false,
+        "length_mismatch": true
+      },
+      "audio_sanity": {
+        "require": true,
+        "target": "both",
+        "min_peak": 0.01,
+        "min_rms": 0.001,
+        "active_threshold": 0.001,
+        "min_active_ratio": 0.02,
+        "min_duration": 1.0
+      },
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": "large",
+        "tokenizer_decoder_seq_len": "large"
+      }
+    },
+    {
+      "name": "short_ref_96k_long_text_audible_full_decode_max59",
+      "text": "This longer prompt exercises more text-side context before codec headroom is consumed; if everything is wired correctly, it should still stay stable and deterministic under the same profile and short reference path.",
+      "ref_text": "Hello everyone, welcome to the voice clone test.",
+      "ref_audio": "examples/qwen3_tts/ref.wav",
+      "ref_audio_slice_samples": 96000,
+      "language": "Auto",
+      "max_new_tokens": 59,
+      "seed": 2026,
+      "profile": "auto",
+      "audio_sanity": {
+        "require": true,
+        "target": "both",
+        "min_peak": 0.01,
+        "min_rms": 0.001,
+        "active_threshold": 0.001,
+        "min_active_ratio": 0.02,
+        "min_duration": 1.0
+      },
+      "full_decode_compare": {
+        "run": true,
+        "require": true,
+        "require_audible": true,
+        "audio_sanity_target": "both"
+      },
+      "shape": {
+        "tokenizer_encoder_latent_sample_count": 96000,
+        "speaker_encoder_frames": 375,
+        "talker_seq_len": "window-edge",
+        "tokenizer_decoder_seq_len": "window-edge"
+      }
+    }
+  ]
+}

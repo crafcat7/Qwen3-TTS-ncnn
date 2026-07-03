@@ -1,0 +1,53 @@
+# Build outputs
+/build/
+/build_*/
+/build-cmake/
+/build_cmake/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Local runtime/model assets
+/assets/
+/docs/
+/models/
+/mcp/
+/refer/
+
+# Model checkpoints and generated inference artifacts
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE/editor state
+/.vscode/
+/.idea/
+/.xmake/
+/.trae/
+
+# Web/WASM generated files
+/examples/web/generated/
+examples/web_wasm/qwen3_web_wasm.js
+examples/web_wasm/qwen3_web_wasm.wasm
+
+# Local scratch files
+/R-C.jpg
+/test_ocr.png
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
