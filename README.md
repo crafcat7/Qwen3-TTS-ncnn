@@ -1,5 +1,7 @@
 # Qwen3-TTS ncnn
 
+> For issues:https://github.com/Tencent/ncnn/issues/6791
+
 Standalone Qwen3-TTS 0.6B voice-clone export and runtime package for ncnn.
 
 本项目把 `Qwen3-TTS-12Hz-0.6B-Base` 的 PyTorch 推理链路拆成一组可被 pnnx/ncnn 稳定导出的子图，并在 C++ 侧补齐 tokenizer、音频前处理、prompt 构造、RVQ 量化、生成调度和 wav 写出逻辑。当前可运行能力是 0.6B Base 的 deterministic `voice_clone`，输入为 `text + ref_audio.wav + ref_text`，输出为 24 kHz mono wav。
